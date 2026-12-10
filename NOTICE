@@ -1,0 +1,73 @@
+Tempolith
+Copyright 2026 Mina Saad
+
+Tempolith is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This NOTICE documents the upstream projects Tempolith depends on so that users
+know what they are installing. Each project keeps its own license; obligations
+that flow with a given dependency are listed below for reference.
+
+--------------------------------------------------------------------------------
+Model:
+--------------------------------------------------------------------------------
+
+TimesFM 2.5 — Copyright 2024 Google LLC
+  https://github.com/google-research/timesfm
+  Licensed under the Apache License, Version 2.0.
+  The TimesFM 2.5 200M checkpoint (google/timesfm-2.5-200m-pytorch) is
+  downloaded at runtime from the HuggingFace Hub and is also covered by the
+  Apache License 2.0.
+
+--------------------------------------------------------------------------------
+Python dependencies (see pyproject.toml for exact versions):
+--------------------------------------------------------------------------------
+  - PyTorch                 BSD 3-Clause
+  - Transformers            Apache-2.0   Hugging Face
+  - HuggingFace Hub         Apache-2.0   Hugging Face
+  - Accelerate              Apache-2.0   Hugging Face
+  - PEFT                    Apache-2.0   Hugging Face
+  - Safetensors             Apache-2.0   Hugging Face
+  - FastAPI                 MIT          Sebastian Ramirez
+  - Starlette               BSD 3-Clause Encode OSS
+  - Uvicorn                 BSD 3-Clause Encode OSS
+  - sse-starlette           BSD 3-Clause Sysid
+  - Pydantic                MIT          Samuel Colvin
+  - Pydantic Settings       MIT          Samuel Colvin
+  - pandas                  BSD 3-Clause
+  - NumPy                   BSD 3-Clause
+  - scikit-learn            BSD 3-Clause
+  - LightGBM                MIT          Microsoft
+  - statsmodels             BSD 3-Clause
+  - SciPy                   BSD 3-Clause
+  - JAX (optional)          Apache-2.0   Google LLC
+  - python-multipart        Apache-2.0
+  - ReportLab               BSD 3-Clause
+
+--------------------------------------------------------------------------------
+JavaScript dependencies (see app/frontend/package.json):
+--------------------------------------------------------------------------------
+  - React                   MIT          Meta
+  - React DOM               MIT          Meta
+  - React Router            MIT
+  - TanStack Query          MIT
+  - Zustand                 MIT
+  - ECharts                 Apache-2.0   Apache Software Foundation
+  - echarts-for-react       MIT
+  - react-dropzone          MIT
+  - Sonner                  MIT
+  - Tailwind CSS            MIT
+  - Vite                    MIT
+  - TypeScript              Apache-2.0   Microsoft
+  - Vitest                  MIT
+  - Testing Library         MIT
+  - jsdom                   MIT
+
+--------------------------------------------------------------------------------
+Fonts loaded at runtime from Google Fonts:
+--------------------------------------------------------------------------------
+  - Inter                   SIL Open Font License 1.1
+  - Outfit                  SIL Open Font License 1.1
+  - JetBrains Mono          SIL Open Font License 1.1
+
+Full license texts for each project are available in their respective source
+repositories.

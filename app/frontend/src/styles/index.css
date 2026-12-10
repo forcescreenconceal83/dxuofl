@@ -1,0 +1,216 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default + explicit light theme. RGB channel triplets (no rgb() wrapper)
+   so Tailwind's `bg-accent/40` style alpha modifiers continue to work. */
+:root,
+html.light {
+  --color-bg-base: 248 250 252;
+  --color-bg-surface: 255 255 255;
+  --color-bg-elevated: 241 245 249;
+  --color-border: 203 213 225;
+  --color-border-strong: 148 163 184;
+  --color-text-primary: 15 23 42;
+  --color-text-secondary: 71 85 105;
+  --color-text-muted: 100 116 139;
+  --color-text-faint: 148 163 184;
+  --color-accent: 14 116 144;
+  --color-on-accent: 255 255 255;
+  --color-accent-2: 234 88 12;
+  --color-on-accent-2: 255 255 255;
+  --color-positive: 5 150 105;
+  --color-warning: 217 119 6;
+  --color-anomaly: 220 38 38;
+  --color-neutral: 37 99 235;
+  --grid-line-alpha: 0.08;
+  --hero-glow-alpha: 0.10;
+  --focus-glow-alpha: 0.35;
+  --shadow-elev-1: 0 2px 8px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-elev-2: 0 8px 24px rgb(15 23 42 / 0.10), 0 2px 6px rgb(15 23 42 / 0.06);
+  color-scheme: light;
+}
+
+html.dark {
+  --color-bg-base: 3 7 18;
+  --color-bg-surface: 15 23 42;
+  --color-bg-elevated: 30 41 59;
+  --color-border: 30 41 59;
+  --color-border-strong: 51 65 85;
+  --color-text-primary: 248 250 252;
+  --color-text-secondary: 148 163 184;
+  --color-text-muted: 100 116 139;
+  --color-text-faint: 71 85 105;
+  --color-accent: 0 240 255;
+  --color-on-accent: 3 7 18;
+  --color-accent-2: 251 146 60;
+  --color-on-accent-2: 23 12 0;
+  --color-positive: 16 185 129;
+  --color-warning: 245 158 11;
+  --color-anomaly: 239 68 68;
+  --color-neutral: 59 130 246;
+  --grid-line-alpha: 0.06;
+  --hero-glow-alpha: 0.15;
+  --focus-glow-alpha: 0.15;
+  --shadow-elev-1: 0 4px 16px rgb(0 0 0 / 0.4);
+  --shadow-elev-2: 0 8px 32px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--color-bg-base));
+  background-image:
+    linear-gradient(to right, rgb(var(--color-border) / var(--grid-line-alpha)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-border) / var(--grid-line-alpha)) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+  caret-color: rgb(var(--color-accent));
+  accent-color: rgb(var(--color-accent));
+}
+
+/* Terminal-style text selection, consistent across browsers/OS */
+::selection {
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-on-accent));
+  text-shadow: none;
+}
+::-moz-selection {
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-on-accent));
+  text-shadow: none;
+}
+
+/* Focus ring, accent with a theme-aware outer glow */
+:focus-visible {
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+  box-shadow: 0 0 8px rgb(var(--color-accent) / var(--focus-glow-alpha));
+}
+/* Suppress default ring on interactive elements we already style */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  background: radial-gradient(ellipse at 50% 0%, rgb(var(--color-accent) / var(--hero-glow-alpha)), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.anomaly-pulse {
+  position: relative;
+  display: inline-block;
+}
+
+.anomaly-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgb(var(--color-anomaly) / 0.4);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* SVG children transformed via CSS (scale/rotate) need fill-box origin so the
+   transform pivots around the element's own center, not the SVG viewport's
+   top-left. Without this, ping/pulse rings shoot off toward (0,0) and escape
+   the illustration box. */
+svg .animate-ping-slow,
+svg .animate-pulse-slow,
+svg .animate-wobble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Custom CSS Scrollbar - Terminal Aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-bg-base));
+  border-left: 1px solid rgb(var(--color-border));
+  border-top: 1px solid rgb(var(--color-border));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-bg-elevated));
+  border: 1px solid rgb(var(--color-border-strong));
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-accent) / 0.4);
+  border-color: rgb(var(--color-accent) / 0.8);
+}
+::-webkit-scrollbar-corner {
+  background: rgb(var(--color-bg-base));
+}
+
+@layer components {
+  /* Terminal Button Aesthetics */
+  .btn-terminal {
+    @apply relative inline-flex items-center justify-center gap-2 border border-accent/40 bg-transparent px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-widest text-text-primary transition-all duration-300;
+  }
+  
+  .btn-terminal:hover:not(:disabled) {
+    @apply border-accent text-accent bg-accent/10;
+  }
+
+  .btn-terminal:active:not(:disabled) {
+    @apply scale-[0.98];
+  }
+
+  .btn-terminal:disabled {
+    @apply opacity-40 cursor-not-allowed border-text-muted/30 text-text-muted;
+  }
+
+  /* Variant for primary solid actions, if needed */
+  .btn-terminal-primary {
+    @apply btn-terminal border-accent bg-accent/10 text-accent;
+  }
+
+  .btn-terminal-primary:hover:not(:disabled) {
+    @apply bg-accent text-on-accent;
+  }
+
+  /* Terminal data grids */
+  .terminal-table {
+    @apply w-full border-collapse border border-border/40 text-sm font-mono;
+  }
+  .terminal-table th {
+    @apply border-b border-border/60 bg-bg-elevated/50 px-3 py-2 text-left font-semibold text-text-primary uppercase tracking-wider text-xs;
+  }
+  .terminal-table td {
+    @apply border-b border-border/20 px-3 py-1.5 text-text-secondary transition-colors;
+  }
+  .terminal-table tr:hover td {
+    @apply bg-accent/5 text-text-primary;
+  }
+}
